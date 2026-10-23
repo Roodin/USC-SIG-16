@@ -11,6 +11,7 @@
     'license': 'AGPL-3',
     'depends': [
         'product',
+        'project',
     ],
     'data': [
     ],
