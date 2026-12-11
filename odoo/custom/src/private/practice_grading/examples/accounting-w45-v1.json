@@ -1,0 +1,291 @@
+{
+  "schema_version": "1.1",
+  "name": "Práctica W45: Departamento financiero y contable",
+  "version": "1.1",
+  "description": "Rúbrica automática de W45: modos de pago y mandatos SEPA, plazos de pago y facturación (práctica 1), remesas de cobro, cobros y extracto (práctica 2), pagos a proveedores con Transferencia SEPA (práctica 3), nómina (práctica 4) y modelo 303 (práctica 5).",
+  "evaluation_scope": {
+    "company": "assigned_student_company",
+    "records": "student_database",
+    "exclude_demo_data": false
+  },
+  "notes": [
+    "100 % automático: no incluye criterios manuales.",
+    "Solo puntúan los registros creados desde el 13/11/2026 (inicio de la práctica) en mandatos, facturas, cobros, extractos, remesas, nómina y 303; la configuración (modos, cuentas, plazos) no tiene fecha.",
+    "Los cobros registrados y el extracto bancario solo puntúan si la compañía ha creado algún modo de pago desde el inicio de la práctica, para no contar cobros de otros trabajos.",
+    "No se evalúan los informes (balance, pérdidas y ganancias, sumas y saldos) ni la exportación del fichero BOE del 303, porque no dejan rastro en la base de datos; el Libro de IVA no se evalúa porque el módulo l10n_es_vat_book no está instalado.",
+    "La contabilidad analítica es solo de análisis y no puntúa.",
+    "Requiere los módulos OCA account_banking_mandate, account_payment_order, account_banking_sepa_direct_debit / credit_transfer y l10n_es_aeat_mod303."
+  ],
+  "pass_score": 60,
+  "total_weight": 100,
+  "criteria": [
+    {
+      "id": "p1_payment_modes",
+      "name": "Práctica 1: modos de pago de cobro",
+      "description": "Existe un modo de pago de cobro con método SEPA Direct Debit (Recibo domiciliado) y un modo llamado «Transferencia».",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "payment_modes",
+        "modes": [
+          {
+            "method": "sepa_direct_debit",
+            "payment_type": "inbound"
+          },
+          {
+            "name": "Transferencia"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p1_company_bank",
+      "name": "Práctica 1: cuenta bancaria de la empresa",
+      "description": "La empresa tiene la cuenta ES9820381234567890123456 (se toleran espacios y una o dos erratas).",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "company_bank_account",
+        "iban": "ES9820381234567890123456"
+      }
+    },
+    {
+      "id": "p1_mandates",
+      "name": "Práctica 1: mandatos de clientes",
+      "description": "Al menos un mandato SEPA validado para un cliente (no la propia empresa).",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "mandates",
+        "since": "2026-11-13"
+      }
+    },
+    {
+      "id": "p1_customer_payment_mode",
+      "name": "Práctica 1: recibo domiciliado asignado",
+      "description": "Al menos un cliente con mandato válido tiene como modo de pago de cliente el de adeudo directo SEPA.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "customer_payment_mode"
+      }
+    },
+    {
+      "id": "p1_payment_term",
+      "name": "Práctica 1: plazo de pago 50 % a 30 días y 50 % a 60 días",
+      "description": "Existe el plazo 50 %/30 días + 50 %/60 días y se ha asignado a algún cliente o usado en una factura de cliente publicada.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "payment_term",
+        "term_lines": [
+          {
+            "percent": 50,
+            "days": 30
+          },
+          {
+            "percent": 50,
+            "days": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "p1_sale_invoices",
+      "name": "Práctica 1: facturación de pedidos pendientes",
+      "description": "Factura de cliente publicada desde un pedido de venta, con modo de recibo domiciliado o para un cliente con mandato.",
+      "weight": 8,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "sale_invoices",
+        "since": "2026-11-13"
+      }
+    },
+    {
+      "id": "p2_debit_order",
+      "name": "Práctica 2: remesa de cobro",
+      "description": "Orden de cobro con modo de adeudo directo SEPA que contiene al menos una línea (no cancelada).",
+      "weight": 8,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "debit_order",
+        "since": "2026-11-13"
+      }
+    },
+    {
+      "id": "p2_registered_payments",
+      "name": "Práctica 2: registro de cobros",
+      "description": "Al menos un cobro registrado con el botón «Registrar pago» (fuera de remesa) y conciliado con una factura.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "registered_payments",
+        "since": "2026-11-13"
+      }
+    },
+    {
+      "id": "p2_bank_statement",
+      "name": "Práctica 2: extracto bancario de cobros",
+      "description": "Al menos una línea de extracto bancario de importe positivo conciliada.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "bank_statement",
+        "since": "2026-11-13"
+      }
+    },
+    {
+      "id": "p3_sct_mode",
+      "name": "Práctica 3: modo de pago Transferencia SEPA",
+      "description": "Existe un modo de pago de proveedores con método SEPA Credit Transfer.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "payment_modes",
+        "modes": [
+          {
+            "method": "sepa_credit_transfer",
+            "payment_type": "outbound"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p3_vendor_payment_mode",
+      "name": "Práctica 3: modo asignado a proveedores",
+      "description": "Al menos un proveedor con pedidos de compra tiene como modo de pago de proveedor la Transferencia SEPA.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "vendor_payment_mode"
+      }
+    },
+    {
+      "id": "p3_vendor_bank",
+      "name": "Práctica 3: cuenta bancaria de proveedores",
+      "description": "Al menos un proveedor con Transferencia SEPA tiene cuenta bancaria.",
+      "weight": 3,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "vendor_bank_accounts"
+      }
+    },
+    {
+      "id": "p3_grouped_bill",
+      "name": "Práctica 3: factura de proveedor agrupada",
+      "description": "Factura de proveedor publicada que agrupa al menos dos pedidos de compra.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "grouped_vendor_bill",
+        "since": "2026-11-13"
+      }
+    },
+    {
+      "id": "p3_payment_order",
+      "name": "Práctica 3: remesa de pagos",
+      "description": "Orden de pago con Transferencia SEPA que contiene al menos una línea (no cancelada).",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "payment_order",
+        "since": "2026-11-13"
+      }
+    },
+    {
+      "id": "p3_payment_file",
+      "name": "Práctica 3: fichero de la remesa de pagos",
+      "description": "La orden de pago SEPA tiene el fichero generado (estado generado/subido/hecho o adjunto).",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "payment_order",
+        "since": "2026-11-13",
+        "require_file": true
+      }
+    },
+    {
+      "id": "p4_payroll_entry",
+      "name": "Práctica 4: asiento de nómina",
+      "description": "Asiento publicado con 640000 D 5.000, 642000 D 1.200, 476000 H 1.550, 475100 H 500 y 465000 H 4.150.",
+      "weight": 8,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "payroll_entry",
+        "since": "2026-11-13",
+        "lines": [
+          {
+            "account": "640000",
+            "debit": 5000
+          },
+          {
+            "account": "642000",
+            "debit": 1200
+          },
+          {
+            "account": "476000",
+            "credit": 1550
+          },
+          {
+            "account": "475100",
+            "credit": 500
+          },
+          {
+            "account": "465000",
+            "credit": 4150
+          }
+        ]
+      }
+    },
+    {
+      "id": "p4_payroll_payments",
+      "name": "Práctica 4: pago de nómina y Seguridad Social",
+      "description": "Pagos por banco: 465000 D 4.150 y 476000 D 1.550 contra una cuenta de banco (extracto o asiento).",
+      "weight": 7,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "payroll_payments",
+        "since": "2026-11-13",
+        "payments": [
+          {
+            "account": "465000",
+            "amount": 4150
+          },
+          {
+            "account": "476000",
+            "amount": 1550
+          }
+        ]
+      }
+    },
+    {
+      "id": "p5_mod303",
+      "name": "Práctica 5: modelo 303",
+      "description": "Declaración del modelo 303 creada y calculada (o presentada).",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "accounting_practice",
+        "check": "mod303",
+        "since": "2026-11-13"
+      }
+    }
+  ]
+}

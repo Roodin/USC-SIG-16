@@ -1,0 +1,534 @@
+{
+  "schema_version": "1.1",
+  "name": "Práctica Odoo W40 II · Reabastecimiento, ubicaciones, trazabilidad, FIFO y FEFO",
+  "version": "3.1",
+  "total_weight": 100,
+  "evaluation_scope": {
+    "company": "assigned_student_company",
+    "records": "student_database",
+    "exclude_demo_data": true
+  },
+  "notes": [
+    "100 % automático: no incluye criterios manuales.",
+    "Es una especificación de rúbrica, no un evaluador ejecutable: deben implementarse los verificadores compuestos y los del JSON previo.",
+    "Los verificadores deben filtrar por base de datos, compañía y productos de práctica; enlazar pedidos, albaranes, movimientos y líneas efectivamente realizadas.",
+    "La configuración FIFO/FEFO de categoría prevalece sobre ubicaciones en Odoo 19.",
+    "Las fechas FEFO se parametrizan para que sigan siendo futuras en el día de la práctica.",
+    "La fecha de retirada FEFO se valida como posterior a la recepción del lote, no a la fecha de corrección.",
+    "El precio de venta del portátil admite 8.000 o 1.300: la práctica W40 III cambia ese precio a 1.300.",
+    "Se debe ajustar el escenario de partida y limpiar compras o existencias preexistentes para resultados deterministas."
+  ],
+  "criteria": [
+    {
+      "id": "tv_supplier",
+      "name": "Televisión con proveedor y tarifa",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.supplierinfo",
+        "domain": [
+          [
+            "product_tmpl_id.name",
+            "=",
+            "Televisión"
+          ],
+          [
+            "price",
+            ">",
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tv_rule",
+      "name": "Regla de Televisión 10/30",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "stock.warehouse.orderpoint",
+        "domain": [
+          [
+            "product_id.name",
+            "=",
+            "Televisión"
+          ],
+          [
+            "product_min_qty",
+            "=",
+            10
+          ],
+          [
+            "product_max_qty",
+            "=",
+            30
+          ]
+        ]
+      }
+    },
+    {
+      "id": "tv_purchase_origin",
+      "name": "Compra de Televisión originada por reabastecimiento",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "workflow_linked",
+        "workflow": "replenishment_purchase",
+        "product_name": "Televisión",
+        "required_purchase_state": [
+          "purchase",
+          "done"
+        ]
+      }
+    },
+    {
+      "id": "tv_receipt",
+      "name": "Recepción completada vinculada a compra de reposición",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "workflow_linked",
+        "workflow": "purchase_receipt_done",
+        "product_name": "Televisión",
+        "purchase_origin": "replenishment"
+      }
+    },
+    {
+      "id": "loc_tree",
+      "name": "24 ubicaciones hoja correctamente anidadas",
+      "weight": 8,
+      "mode": "automatic",
+      "verifier": {
+        "type": "hierarchical_locations",
+        "parent_kind": "warehouse_stock",
+        "pasillos": [
+          "P1",
+          "P2"
+        ],
+        "estanterias": [
+          "I",
+          "D"
+        ],
+        "columnas": [
+          "C1",
+          "C2",
+          "C3"
+        ],
+        "alturas": [
+          "A1",
+          "A2"
+        ],
+        "usage": "internal",
+        "expected_leaf_count": 24
+      }
+    },
+    {
+      "id": "loc_putaway_tv",
+      "name": "Regla de almacenamiento de Televisión a P1/D/C2/A1",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "putaway_rule",
+        "product_name": "Televisión",
+        "target_path": "P1/D/C2/A1"
+      }
+    },
+    {
+      "id": "loc_purchase4",
+      "name": "Compra manual confirmada de 4 televisores",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "purchase.order.line",
+        "domain": [
+          [
+            "product_id.name",
+            "=",
+            "Televisión"
+          ],
+          [
+            "product_qty",
+            "=",
+            4
+          ],
+          [
+            "order_id.state",
+            "in",
+            [
+              "purchase",
+              "done"
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "id": "loc_receipt4",
+      "name": "Recepción de cuatro unidades hasta la ubicación objetivo",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "stock_move_destination",
+        "product_name": "Televisión",
+        "quantity": 4,
+        "destination_path": "P1/D/C2/A1",
+        "state": "done",
+        "picking_type": "incoming"
+      }
+    },
+    {
+      "id": "msi_master",
+      "name": "Portátil identificado y almacenable; precio de venta 8.000",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.product",
+        "domain": [
+          [
+            "default_code",
+            "=",
+            "W40-MSI-SER"
+          ],
+          [
+            "list_price",
+            "in",
+            [
+              8000,
+              1300
+            ]
+          ],
+          [
+            "is_storable",
+            "=",
+            true
+          ]
+        ]
+      }
+    },
+    {
+      "id": "msi_supplier",
+      "name": "Tarifa de compra 5.000 para el portátil",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.supplierinfo",
+        "domain": [
+          [
+            "product_tmpl_id.default_code",
+            "=",
+            "W40-MSI-SER"
+          ],
+          [
+            "price",
+            "=",
+            5000
+          ]
+        ]
+      }
+    },
+    {
+      "id": "msi_serial",
+      "name": "Producto rastreado individualmente",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.product",
+        "domain": [
+          [
+            "default_code",
+            "=",
+            "W40-MSI-SER"
+          ],
+          [
+            "tracking",
+            "=",
+            "serial"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "msi_rule",
+      "name": "Regla 3/6 del portátil",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "stock.warehouse.orderpoint",
+        "domain": [
+          [
+            "product_id.default_code",
+            "=",
+            "W40-MSI-SER"
+          ],
+          [
+            "product_min_qty",
+            "=",
+            3
+          ],
+          [
+            "product_max_qty",
+            "=",
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "id": "msi_putaway",
+      "name": "Almacenamiento hacia P1/I/C1/A1",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "putaway_rule",
+        "product_code": "W40-MSI-SER",
+        "target_path": "P1/I/C1/A1"
+      }
+    },
+    {
+      "id": "msi_auto_po",
+      "name": "Compra automática del portátil confirmada",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "workflow_linked",
+        "workflow": "replenishment_purchase",
+        "product_code": "W40-MSI-SER",
+        "required_purchase_state": [
+          "purchase",
+          "done"
+        ]
+      }
+    },
+    {
+      "id": "msi_serial_receipt",
+      "name": "Recepción con al menos seis números de serie únicos",
+      "weight": 3,
+      "mode": "automatic",
+      "verifier": {
+        "type": "serial_receipt",
+        "product_code": "W40-MSI-SER",
+        "minimum_serials": 6,
+        "unique": true,
+        "state": "done",
+        "destination_path": "P1/I/C1/A1"
+      }
+    },
+    {
+      "id": "msi_sale",
+      "name": "Pedido confirmado de 2 portátiles",
+      "weight": 1,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "sale.order.line",
+        "domain": [
+          [
+            "product_id.default_code",
+            "=",
+            "W40-MSI-SER"
+          ],
+          [
+            "product_uom_qty",
+            "=",
+            2
+          ],
+          [
+            "order_id.state",
+            "=",
+            "sale"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "msi_serial_delivery",
+      "name": "Entrega de dos números de serie diferentes",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {
+        "type": "serial_delivery",
+        "product_code": "W40-MSI-SER",
+        "quantity": 2,
+        "require_distinct": true,
+        "require_related_sale": true
+      }
+    },
+    {
+      "id": "vendor_a",
+      "name": "Televisión con tarifa A 490 €, mínimo 1, plazo 5 días",
+      "weight": 3,
+      "mode": "automatic",
+      "verifier": {
+        "type": "supplier_offer",
+        "product_name": "Televisión",
+        "vendor_ref": "PROV-W40-A",
+        "price": 490,
+        "min_qty": 1,
+        "delay": 5
+      }
+    },
+    {
+      "id": "vendor_b",
+      "name": "Televisión con tarifa B 455 €, mínimo 10, plazo 12 días",
+      "weight": 3,
+      "mode": "automatic",
+      "verifier": {
+        "type": "supplier_offer",
+        "product_name": "Televisión",
+        "vendor_ref": "PROV-W40-B",
+        "price": 455,
+        "min_qty": 10,
+        "delay": 12
+      }
+    },
+    {
+      "id": "vendor_order",
+      "name": "Compra y recepción de 12 televisores al proveedor B a 455 €",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "linked_purchase_receipt",
+        "product_name": "Televisión",
+        "vendor_ref": "PROV-W40-B",
+        "qty": 12,
+        "unit_price": 455,
+        "receipt_state": "done"
+      }
+    },
+    {
+      "id": "return_link",
+      "name": "Devolución validada vinculada a la entrega MSI, cantidad 1",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "linked_return",
+        "product_code": "W40-MSI-SER",
+        "quantity": 1,
+        "state": "done",
+        "original_sale_qty": 2
+      }
+    },
+    {
+      "id": "return_serial",
+      "name": "Serie devuelta coincide con una de las dos entregadas",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "return_same_serial",
+        "product_code": "W40-MSI-SER",
+        "returned_quantity": 1,
+        "must_match_original_delivery": true,
+        "internal_destination": true
+      }
+    },
+    {
+      "id": "fifo_master",
+      "name": "Producto W40-FIFO trazado por lotes y categoría FIFO",
+      "weight": 3,
+      "mode": "automatic",
+      "verifier": {
+        "type": "product_removal_configuration",
+        "product_code": "W40-FIFO",
+        "tracking": "lot",
+        "removal_strategy": "fifo"
+      }
+    },
+    {
+      "id": "fifo_lots",
+      "name": "Recepciones validadas en orden: lote A 8 y lote B 10",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sequenced_lot_receipts",
+        "product_code": "W40-FIFO",
+        "lots": [
+          {
+            "name": "W40-FIFO-A",
+            "qty": 8
+          },
+          {
+            "name": "W40-FIFO-B",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "fifo_out",
+      "name": "Entrega confirmada y validada de 12 unidades: A 8, B 4",
+      "weight": 7,
+      "mode": "automatic",
+      "verifier": {
+        "type": "lot_delivery_split",
+        "product_code": "W40-FIFO",
+        "qty_total": 12,
+        "lot_quantities": {
+          "W40-FIFO-A": 8,
+          "W40-FIFO-B": 4
+        },
+        "require_related_sale": true,
+        "state": "done"
+      }
+    },
+    {
+      "id": "fefo_master",
+      "name": "Producto W40-FEFO rastreado por lotes; categoría FEFO",
+      "weight": 3,
+      "mode": "automatic",
+      "verifier": {
+        "type": "product_removal_configuration",
+        "product_code": "W40-FEFO",
+        "tracking": "lot",
+        "removal_strategy": "fefo",
+        "expiration_enabled": true
+      }
+    },
+    {
+      "id": "fefo_lots",
+      "name": "Recepciones 10+10; fecha de retirada B anterior a A",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "fefo_receipts_and_dates",
+        "product_code": "W40-FEFO",
+        "lots": [
+          {
+            "name": "W40-FEFO-A",
+            "qty": 10
+          },
+          {
+            "name": "W40-FEFO-B",
+            "qty": 10
+          }
+        ],
+        "date_order": "B_before_A",
+        "arrival_order": "A_before_B",
+        "removal_dates_must_be_future": true
+      }
+    },
+    {
+      "id": "fefo_out",
+      "name": "Entrega de 12 unidades: B 10 y A 2",
+      "weight": 7,
+      "mode": "automatic",
+      "verifier": {
+        "type": "lot_delivery_split",
+        "product_code": "W40-FEFO",
+        "qty_total": 12,
+        "lot_quantities": {
+          "W40-FEFO-B": 10,
+          "W40-FEFO-A": 2
+        },
+        "require_related_sale": true,
+        "state": "done"
+      }
+    }
+  ]
+}

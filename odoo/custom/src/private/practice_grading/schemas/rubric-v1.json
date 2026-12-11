@@ -60,6 +60,16 @@
     }
   },
   "$defs": {
+    "location_tree": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "oneOf": [
+          {"const": true},
+          {"$ref": "#/$defs/location_tree"}
+        ]
+      }
+    },
     "criterion": {
       "type": "object",
       "additionalProperties": false,
@@ -116,7 +126,10 @@
             "supplier_offer", "linked_purchase_receipt", "linked_return",
             "return_same_serial", "product_removal_configuration",
             "sequenced_lot_receipts", "lot_delivery_split",
-            "fefo_receipts_and_dates"
+            "fefo_receipts_and_dates", "employee_timesheet_access",
+            "service_project_practice",
+            "repair_project_profitability", "sales_pricelist_practice",
+            "manufacturing_practice", "accounting_practice"
           ]
         },
         "model": {
@@ -125,6 +138,12 @@
         },
         "domain": {
           "type": "array"
+        },
+        "name_tolerant_fields": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "minimum": {
           "type": "integer",
@@ -135,14 +154,24 @@
           "pattern": "^[a-z][a-z0-9_]*$"
         },
         "value": {}
+        ,"practice": {"enum": ["fixed_price", "hourly", "mixed_services"]}
+        ,"check": {"enum": ["execution", "invoice", "tasks", "invoicing", "purchase", "profitability", "products", "default_prices", "default_order", "discount_rules", "discount_customer", "discount_order", "priority_order", "volume_rule", "volume_order", "product_setup", "bom", "replenishment", "suppliers", "orderpoints", "purchases", "production", "traceability", "delivery_split", "single_invoice", "workcenter_operations", "payment_modes", "company_bank_account", "mandates", "customer_payment_mode", "payment_term", "sale_invoices", "debit_order", "registered_payments", "bank_statement", "vendor_payment_mode", "vendor_bank_accounts", "grouped_vendor_bill", "payment_order", "payroll_entry", "payroll_payments", "mod303"]}
         ,"workflow": {"enum": ["replenishment_purchase", "purchase_receipt_done"]}
         ,"product_name": {"type": "string", "minLength": 1}
+        ,"product_aliases": {
+          "type": "object", "minProperties": 1,
+          "additionalProperties": {
+            "type": "array", "minItems": 1,
+            "items": {"type": "string", "minLength": 1}
+          }
+        }
+        ,"project_name": {"type": "string", "minLength": 1}
         ,"product_code": {"type": "string", "minLength": 1}
         ,"required_purchase_state": {
           "type": "array", "minItems": 1,
           "items": {"enum": ["purchase", "done"]}
         }
-        ,"purchase_origin": {"const": "replenishment"}
+        ,"purchase_origin": {"enum": ["any", "replenishment"]}
         ,"parent_kind": {"const": "warehouse_stock"}
         ,"pasillos": {"type": "array", "minItems": 1, "items": {"type": "string"}}
         ,"estanterias": {"type": "array", "minItems": 1, "items": {"type": "string"}}
@@ -150,6 +179,8 @@
         ,"alturas": {"type": "array", "minItems": 1, "items": {"type": "string"}}
         ,"usage": {"const": "internal"}
         ,"expected_leaf_count": {"type": "integer", "minimum": 1}
+        ,"expected_tree": {"$ref": "#/$defs/location_tree"}
+        ,"minimum_leaf_matches": {"type": "integer", "minimum": 1}
         ,"target_path": {"type": "string", "minLength": 1}
         ,"quantity": {"type": "number", "exclusiveMinimum": 0}
         ,"destination_path": {"type": "string", "minLength": 1}
@@ -170,7 +201,7 @@
         ,"returned_quantity": {"type": "number", "exclusiveMinimum": 0}
         ,"must_match_original_delivery": {"const": true}
         ,"internal_destination": {"const": true}
-        ,"tracking": {"enum": ["lot", "serial"]}
+        ,"tracking": {"enum": ["none", "lot", "serial"]}
         ,"removal_strategy": {"enum": ["fifo", "fefo"]}
         ,"expiration_enabled": {"type": "boolean"}
         ,"lots": {
@@ -191,6 +222,77 @@
         ,"lot_quantities": {
           "type": "object", "minProperties": 1,
           "additionalProperties": {"type": "number", "exclusiveMinimum": 0}
+        }
+        ,"product": {"type": "string", "minLength": 1}
+        ,"components": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "qty": {"type": "number", "exclusiveMinimum": 0},
+              "uom": {"type": "string", "minLength": 1},
+              "tracking": {"enum": ["none", "lot", "serial"]},
+              "min": {"type": "number", "minimum": 0},
+              "max": {"type": "number", "minimum": 0}
+            }
+          }
+        }
+        ,"vendor_country": {"type": "string", "minLength": 2}
+        ,"vendor_name_hint": {"type": "string", "minLength": 1}
+        ,"source": {"enum": ["any", "orderpoint", "manual"]}
+        ,"consume_bom": {"type": "boolean"}
+        ,"workorders": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        ,"operations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+        ,"since": {"type": "string", "format": "date"}
+        ,"iban": {"type": "string", "minLength": 1}
+        ,"require_file": {"type": "boolean"}
+        ,"modes": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "minProperties": 1,
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "method": {"type": "string", "minLength": 1},
+              "payment_type": {"enum": ["inbound", "outbound"]}
+            }
+          }
+        }
+        ,"term_lines": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["percent", "days"],
+            "properties": {
+              "percent": {"type": "number", "exclusiveMinimum": 0},
+              "days": {"type": "integer", "minimum": 0}
+            }
+          }
+        }
+        ,"lines": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["account"],
+            "properties": {
+              "account": {"type": "string", "minLength": 1},
+              "debit": {"type": "number", "exclusiveMinimum": 0},
+              "credit": {"type": "number", "exclusiveMinimum": 0}
+            },
+            "oneOf": [{"required": ["debit"]}, {"required": ["credit"]}]
+          }
+        }
+        ,"payments": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["account", "amount"],
+            "properties": {
+              "account": {"type": "string", "minLength": 1},
+              "amount": {"type": "number", "exclusiveMinimum": 0}
+            }
+          }
         }
       },
       "allOf": [
@@ -219,7 +321,7 @@
           }
         }
         ,{"if": {"properties": {"type": {"const": "workflow_linked"}}}, "then": {"required": ["workflow"]}}
-        ,{"if": {"properties": {"type": {"const": "hierarchical_locations"}}}, "then": {"required": ["parent_kind", "pasillos", "estanterias", "columnas", "alturas", "usage", "expected_leaf_count"]}}
+        ,{"if": {"properties": {"type": {"const": "hierarchical_locations"}}}, "then": {"oneOf": [{"required": ["parent_kind", "pasillos", "estanterias", "columnas", "alturas", "usage", "expected_leaf_count"]}, {"required": ["parent_kind", "usage", "expected_tree", "minimum_leaf_matches"]}]}}
         ,{"if": {"properties": {"type": {"const": "putaway_rule"}}}, "then": {"required": ["target_path"]}}
         ,{"if": {"properties": {"type": {"const": "stock_move_destination"}}}, "then": {"required": ["quantity", "destination_path", "state", "picking_type"]}}
         ,{"if": {"properties": {"type": {"const": "serial_receipt"}}}, "then": {"required": ["product_code", "minimum_serials", "unique", "state", "destination_path"]}}
@@ -232,6 +334,12 @@
         ,{"if": {"properties": {"type": {"const": "sequenced_lot_receipts"}}}, "then": {"required": ["product_code", "lots"]}}
         ,{"if": {"properties": {"type": {"const": "lot_delivery_split"}}}, "then": {"required": ["product_code", "qty_total", "lot_quantities", "require_related_sale", "state"]}}
         ,{"if": {"properties": {"type": {"const": "fefo_receipts_and_dates"}}}, "then": {"required": ["product_code", "lots", "date_order", "arrival_order", "removal_dates_must_be_future"]}}
+        ,{"if": {"properties": {"type": {"const": "service_project_practice"}}}, "then": {"required": ["practice", "check"]}}
+        ,{"if": {"properties": {"type": {"const": "service_project_practice"}, "practice": {"const": "hourly"}}}, "then": {"required": ["product_name", "project_name"]}}
+        ,{"if": {"properties": {"type": {"const": "repair_project_profitability"}}}, "then": {"required": ["check"]}}
+        ,{"if": {"properties": {"type": {"const": "sales_pricelist_practice"}}}, "then": {"required": ["check"]}}
+        ,{"if": {"properties": {"type": {"const": "manufacturing_practice"}}}, "then": {"required": ["check"]}}
+        ,{"if": {"properties": {"type": {"const": "accounting_practice"}}}, "then": {"required": ["check"]}}
       ]
     }
   }

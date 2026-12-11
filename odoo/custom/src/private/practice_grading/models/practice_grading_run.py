@@ -1,5 +1,7 @@
 # See LICENSE file for full copyright and licensing details.
 
+import unicodedata
+
 from odoo import _, api, fields, models
 from odoo.exceptions import UserError, ValidationError
 
@@ -176,6 +178,10 @@ class PracticeGradingRun(models.Model):
 
     def action_view_student_grades(self):
         self.ensure_one()
+        if not self.env.user.has_group(
+            "practice_grading.group_practice_grading_reviewer"
+        ):
+            raise UserError(_("Only grading reviewers can view student grades."))
         self._ensure_summaries()
         action = self.env["ir.actions.actions"]._for_xml_id(
             "practice_grading.action_practice_grading_summary"
@@ -193,7 +199,7 @@ class PracticeGradingRun(models.Model):
                 if company.id not in existing_company_ids
             ]
             if values:
-                summary_model.create(values)
+                summary_model.sudo().create(values)
 
     def write(self, values):
         if (
@@ -268,9 +274,52 @@ class PracticeGradingRun(models.Model):
             )
         return values
 
+    def _ambiguous_product_aliases(self, company, criterion):
+        config = criterion.verifier_config
+        aliases = config.get("product_aliases") or {}
+        if not aliases:
+            return {}
+        if (
+            criterion.verifier_type == "sales_pricelist_practice"
+            and config.get("check") == "discount_customer"
+        ):
+            return {}
+        extra_domain = (
+            [("type", "=", "service")]
+            if criterion.verifier_type == "service_project_practice"
+            else None
+        )
+        ambiguous = {}
+        for name, values in aliases.items():
+            matches = self._find_product_templates(
+                company, name, values, extra_domain
+            )
+            if len(matches) > 1:
+                ambiguous[name] = matches
+        return ambiguous
+
     def _execute_verifier(self, company, criterion):
         self.ensure_one()
         config = criterion.verifier_config
+        ambiguous_products = self._ambiguous_product_aliases(company, criterion)
+        if ambiguous_products:
+            return "manual_review", {
+                "model": "product.template",
+                "record_ids": list(
+                    sorted(
+                        {
+                        record_id
+                        for records in ambiguous_products.values()
+                        for record_id in records.ids
+                        }
+                    )
+                ),
+                "ambiguous_products": {
+                    name: records.mapped("name")
+                    for name, records in ambiguous_products.items()
+                },
+                "reason": "Product aliases match multiple records; instructor review is required.",
+            }
         if criterion.verifier_type not in {"record_exists", "record_count", "field_equals"}:
             verifier = getattr(self, "_execute_verifier_%s" % criterion.verifier_type, None)
             if not verifier:
@@ -278,14 +327,39 @@ class PracticeGradingRun(models.Model):
             return verifier(company, config)
         company_domain = self._get_company_domain(config["model"], company)
         model = self.env[config["model"]].sudo().with_company(company)
-        domain = list(config["domain"]) + company_domain
+        tolerant_fields = set(config.get("name_tolerant_fields") or [])
+        tolerant_conditions = [
+            condition
+            for condition in config["domain"]
+            if condition[0] in tolerant_fields
+            and condition[1] == "="
+            and isinstance(condition[2], str)
+        ]
+        domain = [
+            condition
+            for condition in config["domain"]
+            if condition not in tolerant_conditions
+        ] + company_domain
         records = model.search(domain)
+        if tolerant_conditions:
+            records = records.filtered(
+                lambda record: all(
+                    any(
+                        self._names_match(value, expected)
+                        for value in record.mapped(field_path)
+                        if isinstance(value, str)
+                    )
+                    for field_path, _operator, expected in tolerant_conditions
+                )
+            )
         evidence = {
             "model": config["model"],
             "domain": domain,
             "count": len(records),
             "record_ids": records.ids,
         }
+        if tolerant_conditions:
+            evidence["name_tolerant_conditions"] = tolerant_conditions
         if criterion.verifier_type == "record_exists":
             return ("passed" if records else "failed", evidence)
         if criterion.verifier_type == "record_count":
@@ -301,6 +375,43 @@ class PracticeGradingRun(models.Model):
             evidence["matching_record_ids"] = matching_records.ids
             return ("passed" if matching_records else "failed", evidence)
         raise ValidationError(_("The verifier type is not implemented."))
+
+    @api.model
+    def _normalize_name(self, value):
+        decomposed = unicodedata.normalize("NFKD", value or "").casefold()
+        return "".join(character for character in decomposed if character.isalnum())
+
+    @api.model
+    def _names_match(self, actual, expected):
+        """Compare names ignoring case, accents, punctuation and spacing, and
+        tolerate small typos: one edit for short names, two for long ones."""
+        actual = self._normalize_name(actual)
+        expected = self._normalize_name(expected)
+        if actual == expected:
+            return True
+        if len(expected) < 6:
+            tolerance = 0
+        elif len(expected) < 12:
+            tolerance = 1
+        else:
+            tolerance = 2
+        if not tolerance or abs(len(actual) - len(expected)) > tolerance:
+            return False
+        previous = list(range(len(expected) + 1))
+        for row, actual_char in enumerate(actual, start=1):
+            current = [row]
+            for column, expected_char in enumerate(expected, start=1):
+                current.append(
+                    min(
+                        previous[column] + 1,
+                        current[column - 1] + 1,
+                        previous[column - 1] + (actual_char != expected_char),
+                    )
+                )
+            if min(current) > tolerance:
+                return False
+            previous = current
+        return previous[-1] <= tolerance
 
     def _get_company_domain(self, model_name, company):
         model = self.env[model_name]

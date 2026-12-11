@@ -1,0 +1,176 @@
+{
+  "schema_version": "1.1",
+  "name": "Práctica W40 III: Productos y tarifas",
+  "version": "2.0",
+  "description": "Evaluación automática de productos, tarifas y pedidos de la práctica W40 III con identificación flexible de productos y clientes.",
+  "evaluation_scope": {
+    "company": "assigned_student_company",
+    "records": "student_database",
+    "exclude_demo_data": false
+  },
+  "notes": [
+    "La tarifa base se identifica como la lista común asignada a los clientes existentes; se excluye el cliente nuevo asignado a Tarifa descuentos.",
+    "El nombre del cliente con descuentos es libre; se identifica por su asignación a Tarifa descuentos y por los pedidos asociados.",
+    "Los productos admiten los alias configurados y nombres que añadan el modelo después del nombre canónico.",
+    "Se permiten otros productos en el catálogo, pero no duplicar Televisión ni Portátil MSI.",
+    "La ampliación de prioridad se evalúa por los precios y total solicitados. El enunciado no define reglas de producto y categoría que se solapen para Ratón o Teclado, por lo que no se puede demostrar una precedencia real sin añadir requisitos.",
+    "Los verificadores automáticos restringen los registros a la empresa evaluada."
+  ],
+  "pass_score": 60,
+  "total_weight": 100,
+  "criteria": [
+    {
+      "id": "products_and_category",
+      "name": "Productos vendibles y categoría Accesorios",
+      "description": "Se identifican Televisión, Portátil MSI, Ratón y Teclado, admitiendo los alias configurados y sufijos de modelo. Los cuatro son vendibles; Ratón y Teclado pertenecen a Accesorios y tienen precio de referencia positivo. Se permiten otros productos, sin duplicar Televisión ni Portátil MSI.",
+      "weight": 10,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "products",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "default_fixed_prices",
+      "name": "Tarifa base con precios fijos",
+      "description": "Los clientes existentes comparten una tarifa con reglas fijas de 950, 1.300, 30 y 40 euros para los cuatro productos, independientes del catálogo.",
+      "weight": 12,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "default_prices",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "default_order",
+      "name": "Pedido confirmado con tarifa base",
+      "description": "Un cliente existente tiene en un mismo pedido confirmado las cuatro líneas y cantidades indicadas, los precios unitarios correctos y una base imponible de 3.370 euros.",
+      "weight": 15,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "default_order",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "discount_rules",
+      "name": "Reglas de Tarifa descuentos",
+      "description": "La tarifa deriva de la base; aplica 20% a Televisión y 10% a la categoría Accesorios, no crea una regla para Portátil MSI y no contiene reglas globales.",
+      "weight": 18,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "discount_rules",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "discount_customer",
+      "name": "Cliente vinculado a Tarifa descuentos",
+      "description": "Existe un cliente nuevo con Tarifa descuentos asignada explícitamente; el nombre no se exige literal.",
+      "weight": 10,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "discount_customer",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "discount_order",
+      "name": "Pedido confirmado con descuentos",
+      "description": "El cliente con Tarifa descuentos tiene un pedido confirmado con TV 2, portátil 1, ratón 3 y teclado 2 a los precios unitarios esperados; base imponible 2.973 euros.",
+      "weight": 15,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "discount_order",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "priority_order",
+      "name": "Pedido de ampliación con descuentos",
+      "description": "El cliente con Tarifa descuentos confirma TV 1, portátil 2, ratón 5 y teclado 5 con los precios unitarios esperados y base imponible de 3.675 euros.",
+      "weight": 10,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "priority_order",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "volume_rule",
+      "name": "Regla de precio por volumen",
+      "description": "Tarifa volumen W40 III contiene para Ratón un precio fijo de 24 euros desde 10 unidades y no una regla de Ratón que lo aplique por debajo de esa cantidad.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "volume_rule",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    },
+    {
+      "id": "volume_order",
+      "name": "Pedido confirmado de diez ratones",
+      "description": "Existe un pedido confirmado de 10 ratones a 24 euros por unidad y base imponible de 240 euros usando Tarifa volumen W40 III.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "sales_pricelist_practice",
+        "check": "volume_order",
+        "product_aliases": {
+          "Televisión": ["TV", "Televisor"],
+          "Portátil MSI": ["Laptop MSI", "MSI Notebook"],
+          "Ratón": ["Mouse"],
+          "Teclado": ["Keyboard"]
+        }
+      }
+    }
+  ]
+}

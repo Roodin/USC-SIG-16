@@ -37,28 +37,88 @@ VERIFIER_TYPES = {
     "sequenced_lot_receipts",
     "lot_delivery_split",
     "fefo_receipts_and_dates",
+    "employee_timesheet_access",
+    "service_project_practice",
+    "repair_project_profitability",
+    "sales_pricelist_practice",
+    "manufacturing_practice",
+    "accounting_practice",
+}
+# Required configuration keys per accounting check. The OCA banking modules
+# (mandates, payment orders) and the Spanish AEAT 303 model are optional
+# dependencies: the rubric import checks that their models are installed.
+ACCOUNTING_CHECKS = {
+    "payment_modes": {"modes"},
+    "company_bank_account": {"iban"},
+    "mandates": set(),
+    "customer_payment_mode": set(),
+    "payment_term": {"term_lines"},
+    "sale_invoices": set(),
+    "debit_order": set(),
+    "registered_payments": set(),
+    "bank_statement": set(),
+    "vendor_payment_mode": set(),
+    "vendor_bank_accounts": set(),
+    "grouped_vendor_bill": set(),
+    "payment_order": set(),
+    "payroll_entry": {"lines"},
+    "payroll_payments": {"payments"},
+    "mod303": set(),
+}
+ACCOUNTING_MODELS = {
+    "mandates": ("account.banking.mandate",),
+    "customer_payment_mode": ("account.banking.mandate", "account.payment.mode"),
+    "sale_invoices": ("account.banking.mandate", "account.payment.mode"),
+    "payment_modes": ("account.payment.mode",),
+    "vendor_payment_mode": ("account.payment.mode",),
+    "vendor_bank_accounts": ("account.payment.mode",),
+    "debit_order": ("account.payment.order",),
+    "payment_order": ("account.payment.order",),
+    "registered_payments": ("account.payment.mode",),
+    "bank_statement": ("account.payment.mode",),
+    "mod303": ("l10n.es.aeat.mod303.report",),
+}
+MANUFACTURING_CHECKS = {
+    "product_setup": {"product", "components"},
+    "bom": {"product", "components"},
+    "replenishment": {"components"},
+    "suppliers": {"components"},
+    "orderpoints": {"components"},
+    "purchases": {"components"},
+    "production": {"product"},
+    "traceability": {"product"},
+    "delivery_split": {"product", "quantity"},
+    "single_invoice": {"product", "quantity"},
+    "workcenter_operations": {"product", "operations"},
 }
 VERIFIER_FIELDS = {
-    "record_exists": ({"model", "domain"}, {"model", "domain"}),
-    "record_count": ({"model", "domain", "minimum"}, {"model", "domain"}),
+    "record_exists": ({"model", "domain", "name_tolerant_fields"}, {"model", "domain"}),
+    "record_count": (
+        {"model", "domain", "minimum", "name_tolerant_fields"},
+        {"model", "domain"},
+    ),
     "field_equals": (
-        {"model", "domain", "field", "value"},
+        {"model", "domain", "field", "value", "name_tolerant_fields"},
         {"model", "domain", "field", "value"},
     ),
     "workflow_linked": (
-        {"workflow", "product_name", "product_code", "required_purchase_state", "purchase_origin"},
+        {"workflow", "product_name", "product_code", "product_aliases", "required_purchase_state", "purchase_origin"},
         {"workflow"},
     ),
     "hierarchical_locations": (
-        {"parent_kind", "pasillos", "estanterias", "columnas", "alturas", "usage", "expected_leaf_count"},
-        {"parent_kind", "pasillos", "estanterias", "columnas", "alturas", "usage", "expected_leaf_count"},
+        {
+            "parent_kind", "usage", "pasillos", "estanterias", "columnas",
+            "alturas", "expected_leaf_count", "expected_tree",
+            "minimum_leaf_matches",
+        },
+        {"parent_kind", "usage"},
     ),
     "putaway_rule": (
-        {"product_name", "product_code", "target_path"},
+        {"product_name", "product_code", "product_aliases", "target_path"},
         {"target_path"},
     ),
     "stock_move_destination": (
-        {"product_name", "product_code", "quantity", "destination_path", "state", "picking_type"},
+        {"product_name", "product_code", "product_aliases", "quantity", "destination_path", "state", "picking_type"},
         {"quantity", "destination_path", "state", "picking_type"},
     ),
     "serial_receipt": (
@@ -70,11 +130,11 @@ VERIFIER_FIELDS = {
         {"product_code", "quantity", "require_distinct", "require_related_sale"},
     ),
     "supplier_offer": (
-        {"product_name", "product_code", "vendor_ref", "price", "min_qty", "delay"},
+        {"product_name", "product_code", "product_aliases", "vendor_ref", "price", "min_qty", "delay"},
         {"vendor_ref", "price", "min_qty", "delay"},
     ),
     "linked_purchase_receipt": (
-        {"product_name", "product_code", "vendor_ref", "qty", "unit_price", "receipt_state"},
+        {"product_name", "product_code", "product_aliases", "vendor_ref", "qty", "unit_price", "receipt_state"},
         {"vendor_ref", "qty", "unit_price", "receipt_state"},
     ),
     "linked_return": (
@@ -100,6 +160,28 @@ VERIFIER_FIELDS = {
     "fefo_receipts_and_dates": (
         {"product_code", "lots", "date_order", "arrival_order", "removal_dates_must_be_future"},
         {"product_code", "lots", "date_order", "arrival_order", "removal_dates_must_be_future"},
+    ),
+    "employee_timesheet_access": (set(), set()),
+    "service_project_practice": (
+        {"practice", "check", "product_name", "product_aliases", "project_name"},
+        {"practice", "check"},
+    ),
+    "repair_project_profitability": ({"check"}, {"check"}),
+    "sales_pricelist_practice": ({"check", "product_aliases"}, {"check"}),
+    "manufacturing_practice": (
+        {
+            "check", "product", "components", "tracking", "vendor_country",
+            "vendor_name_hint", "purchase_origin", "source", "quantity",
+            "consume_bom", "workorders", "operations",
+        },
+        {"check"},
+    ),
+    "accounting_practice": (
+        {
+            "check", "since", "modes", "iban", "term_lines", "require_file",
+            "minimum", "lines", "payments",
+        },
+        {"check"},
     ),
 }
 
@@ -275,6 +357,23 @@ class PracticeRubric(models.Model):
         if verifier_type not in VERIFIER_TYPES:
             raise ValidationError(_("The verifier type is not supported."))
         allowed_fields, required_fields = VERIFIER_FIELDS[verifier_type]
+        if verifier_type == "hierarchical_locations":
+            legacy_fields = {
+                "pasillos", "estanterias", "columnas", "alturas", "expected_leaf_count"
+            }
+            generic_fields = {"expected_tree", "minimum_leaf_matches"}
+            if "expected_tree" in verifier:
+                required_fields = {"parent_kind", "usage"} | generic_fields
+                if legacy_fields.intersection(verifier):
+                    raise ValidationError(
+                        _("Use either expected_tree or the legacy hierarchy fields, not both.")
+                    )
+            else:
+                required_fields = {"parent_kind", "usage"} | legacy_fields
+                if generic_fields.intersection(verifier):
+                    raise ValidationError(
+                        _("expected_tree and minimum_leaf_matches must be provided together.")
+                    )
         unexpected_fields = set(verifier) - (allowed_fields | {"type"})
         missing_fields = required_fields - set(verifier)
         if unexpected_fields:
@@ -296,6 +395,7 @@ class PracticeRubric(models.Model):
                     _("Automatic verifier models must be company-scoped.")
                 )
             self._validate_domain(verifier.get("domain"), model)
+            self._validate_name_tolerant_fields(verifier)
             if verifier_type == "field_equals":
                 self._validate_field_path(verifier["field"], model)
         if verifier_type == "record_count":
@@ -360,6 +460,9 @@ class PracticeRubric(models.Model):
             if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
                 raise ValidationError(_("The %(field)s field must be a positive number.") % {"field": key})
 
+        if "product_aliases" in verifier:
+            self._validate_product_aliases(verifier_type, verifier)
+
         if verifier_type == "workflow_linked":
             require_product_selector()
             if verifier["workflow"] not in {"replenishment_purchase", "purchase_receipt_done"}:
@@ -376,11 +479,40 @@ class PracticeRubric(models.Model):
         elif verifier_type == "hierarchical_locations":
             if verifier["parent_kind"] != "warehouse_stock" or verifier["usage"] != "internal":
                 raise ValidationError(_("Only internal warehouse stock locations are supported."))
-            for key in ("pasillos", "estanterias", "columnas", "alturas"):
-                values = verifier[key]
-                if not isinstance(values, list) or not values or any(not isinstance(value, str) for value in values):
-                    raise ValidationError(_("%(field)s must be a non-empty list of names.") % {"field": key})
-            require_positive_number("expected_leaf_count")
+            if "expected_tree" in verifier:
+                leaf_paths = []
+
+                def visit(branch, parent_path=()):
+                    for name, children in branch.items():
+                        if not isinstance(name, str) or not name or "/" in name:
+                            raise ValidationError(_("Location tree nodes must have valid names."))
+                        path = parent_path + (name,)
+                        if children is True:
+                            leaf_paths.append(path)
+                        elif isinstance(children, dict) and children:
+                            visit(children, path)
+                        else:
+                            raise ValidationError(_("Location tree leaves must be true."))
+
+                tree = verifier["expected_tree"]
+                if not isinstance(tree, dict) or not tree:
+                    raise ValidationError(_("expected_tree must be a non-empty object."))
+                visit(tree)
+                minimum = verifier["minimum_leaf_matches"]
+                if (
+                    not isinstance(minimum, int)
+                    or isinstance(minimum, bool)
+                    or not 1 <= minimum <= len(leaf_paths)
+                ):
+                    raise ValidationError(
+                        _("minimum_leaf_matches must be between 1 and the number of expected leaves.")
+                    )
+            else:
+                for key in ("pasillos", "estanterias", "columnas", "alturas"):
+                    values = verifier[key]
+                    if not isinstance(values, list) or not values or any(not isinstance(value, str) for value in values):
+                        raise ValidationError(_("%(field)s must be a non-empty list of names.") % {"field": key})
+                require_positive_number("expected_leaf_count")
         elif verifier_type == "putaway_rule":
             if bool(verifier.get("product_name")) == bool(verifier.get("product_code")):
                 raise ValidationError(_("Specify exactly one product_name or product_code."))
@@ -460,6 +592,209 @@ class PracticeRubric(models.Model):
                 raise ValidationError(_("Lot quantities must be positive and sum to qty_total."))
             if verifier["require_related_sale"] is not True or verifier["state"] != "done":
                 raise ValidationError(_("Lot deliveries must be done and linked to a sale."))
+        elif verifier_type == "service_project_practice":
+            valid_checks = {
+                "fixed_price": {"execution", "invoice"},
+                "hourly": {"execution", "invoice"},
+                "mixed_services": {"tasks", "invoicing"},
+            }
+            if verifier["practice"] not in valid_checks or verifier["check"] not in valid_checks.get(verifier["practice"], set()):
+                raise ValidationError(_("The service/project practice is not supported."))
+            if verifier["practice"] == "hourly" and (
+                not verifier.get("product_name") or not verifier.get("project_name")
+            ):
+                raise ValidationError(
+                    _("Hourly service practices require product_name and project_name.")
+                )
+        elif verifier_type == "repair_project_profitability":
+            if verifier["check"] not in {"invoice", "tasks", "purchase", "profitability"}:
+                raise ValidationError(_("The repair profitability check is not supported."))
+        elif verifier_type == "manufacturing_practice":
+            self._validate_manufacturing_verifier(verifier)
+        elif verifier_type == "accounting_practice":
+            self._validate_accounting_verifier(verifier)
+        elif verifier_type == "sales_pricelist_practice":
+            if verifier["check"] not in {
+                "products",
+                "default_prices",
+                "default_order",
+                "discount_rules",
+                "discount_customer",
+                "discount_order",
+                "priority_order",
+                "volume_rule",
+                "volume_order",
+            }:
+                raise ValidationError(_("The sales/pricelist check is not supported."))
+
+    @api.model
+    def _validate_accounting_verifier(self, verifier):
+        check = verifier["check"]
+        if check not in ACCOUNTING_CHECKS:
+            raise ValidationError(_("The accounting check is not supported."))
+        missing = ACCOUNTING_CHECKS[check] - set(verifier)
+        if missing:
+            raise ValidationError(
+                _("Missing accounting fields: %s") % ", ".join(sorted(missing))
+            )
+        for model_name in ACCOUNTING_MODELS.get(check, ()):
+            if model_name not in self.env:
+                raise ValidationError(
+                    _("The accounting check %(check)s requires the model %(model)s.")
+                    % {"check": check, "model": model_name}
+                )
+        since = verifier.get("since")
+        if since is not None:
+            try:
+                fields.Date.to_date(since)
+            except (TypeError, ValueError) as error:
+                raise ValidationError(_("since must be a date (YYYY-MM-DD).")) from error
+        minimum = verifier.get("minimum", 1)
+        if not isinstance(minimum, int) or isinstance(minimum, bool) or minimum < 1:
+            raise ValidationError(_("minimum must be a positive integer."))
+        if not isinstance(verifier.get("require_file", False), bool):
+            raise ValidationError(_("require_file must be a boolean."))
+        if "iban" in verifier and (
+            not isinstance(verifier["iban"], str) or not verifier["iban"].strip()
+        ):
+            raise ValidationError(_("iban must be a non-empty string."))
+        modes = verifier.get("modes", [])
+        if not isinstance(modes, list) or (check == "payment_modes" and not modes):
+            raise ValidationError(_("modes must be a non-empty list."))
+        for mode in modes:
+            if (
+                not isinstance(mode, dict)
+                or not mode
+                or set(mode) - {"name", "method", "payment_type"}
+                or any(not isinstance(value, str) or not value for value in mode.values())
+                or mode.get("payment_type") not in {None, "inbound", "outbound"}
+            ):
+                raise ValidationError(
+                    _("Each payment mode needs name, method and/or payment_type.")
+                )
+        term_lines = verifier.get("term_lines", [])
+        if not isinstance(term_lines, list) or (check == "payment_term" and not term_lines):
+            raise ValidationError(_("term_lines must be a non-empty list."))
+        for line in term_lines:
+            if (
+                not isinstance(line, dict)
+                or set(line) != {"percent", "days"}
+                or not all(
+                    isinstance(line[key], (int, float)) and not isinstance(line[key], bool)
+                    for key in line
+                )
+            ):
+                raise ValidationError(_("Each term line needs percent and days."))
+        for key in ("lines", "payments"):
+            values = verifier.get(key, [])
+            if not isinstance(values, list) or (key in ACCOUNTING_CHECKS[check] and not values):
+                raise ValidationError(_("%s must be a non-empty list.") % key)
+            for value in values:
+                amount_keys = {"debit", "credit"} if key == "lines" else {"amount"}
+                if (
+                    not isinstance(value, dict)
+                    or not isinstance(value.get("account"), str)
+                    or not value["account"].strip()
+                    or set(value) - ({"account"} | amount_keys)
+                    or len(set(value) & amount_keys) != 1
+                    or not all(
+                        isinstance(value[k], (int, float)) and value[k] > 0
+                        for k in set(value) & amount_keys
+                    )
+                ):
+                    raise ValidationError(
+                        _("Each %s item needs an account and one positive amount.") % key
+                    )
+
+    @api.model
+    def _validate_manufacturing_verifier(self, verifier):
+        check = verifier["check"]
+        if check not in MANUFACTURING_CHECKS:
+            raise ValidationError(_("The manufacturing check is not supported."))
+        missing = MANUFACTURING_CHECKS[check] - set(verifier)
+        if missing:
+            raise ValidationError(
+                _("Missing manufacturing fields: %s") % ", ".join(sorted(missing))
+            )
+        components = verifier.get("components", [])
+        if not isinstance(components, list) or (
+            "components" in MANUFACTURING_CHECKS[check] and not components
+        ):
+            raise ValidationError(_("components must be a non-empty list."))
+        component_keys = {"name", "qty", "uom", "tracking", "min", "max"}
+        for component in components:
+            if (
+                not isinstance(component, dict)
+                or not isinstance(component.get("name"), str)
+                or not component["name"].strip()
+                or set(component) - component_keys
+            ):
+                raise ValidationError(_("Each component needs a name and known keys only."))
+            if check == "bom" and not isinstance(component.get("qty"), (int, float)):
+                raise ValidationError(_("BOM components require qty."))
+            if check == "orderpoints" and not all(
+                isinstance(component.get(key), (int, float)) for key in ("min", "max")
+            ):
+                raise ValidationError(_("Orderpoint components require min and max."))
+            if component.get("tracking") not in {None, "none", "serial", "lot"}:
+                raise ValidationError(_("Unsupported tracking value."))
+        if verifier.get("tracking") not in {None, "none", "serial", "lot"}:
+            raise ValidationError(_("Unsupported tracking value."))
+        if verifier.get("purchase_origin") not in {None, "any", "replenishment"}:
+            raise ValidationError(_("purchase_origin must be any or replenishment."))
+        if verifier.get("source") not in {None, "any", "orderpoint", "manual"}:
+            raise ValidationError(_("source must be any, orderpoint or manual."))
+        for key in ("workorders", "operations"):
+            values = verifier.get(key)
+            if values is not None and (
+                not isinstance(values, list)
+                or any(not isinstance(value, str) or not value.strip() for value in values)
+            ):
+                raise ValidationError(_("%s must be a list of names.") % key)
+        if check == "suppliers" and not (
+            verifier.get("vendor_country") or verifier.get("vendor_name_hint")
+        ):
+            raise ValidationError(_("Supplier checks require vendor_country or vendor_name_hint."))
+        if "mrp.production" not in self.env:
+            raise ValidationError(_("Manufacturing verifiers require the mrp module."))
+
+    @api.model
+    def _validate_product_aliases(self, verifier_type, verifier):
+        aliases = verifier["product_aliases"]
+        if not isinstance(aliases, dict) or not aliases:
+            raise ValidationError(_("product_aliases must be a non-empty object."))
+        if verifier_type == "sales_pricelist_practice":
+            supported_names = {"Televisión", "Portátil MSI", "Ratón", "Teclado"}
+        elif verifier_type == "service_project_practice":
+            supported_names = {
+                "fixed_price": {"Revisiones seguridad móvil importe fijo"},
+                "hourly": {verifier.get("product_name")},
+                "mixed_services": {
+                    "Auditoría inicial",
+                    "Sesión práctica para uso seguro del móvil",
+                },
+            }[verifier["practice"]]
+        elif verifier.get("product_name") and not verifier.get("product_code"):
+            supported_names = {verifier["product_name"]}
+        else:
+            raise ValidationError(
+                _("product_aliases requires product_name and cannot be used with product_code.")
+            )
+        if not set(aliases).issubset(supported_names):
+            raise ValidationError(
+                _("product_aliases keys must match the configured canonical product names.")
+            )
+        for name, values in aliases.items():
+            if (
+                not isinstance(name, str)
+                or not name.strip()
+                or not isinstance(values, list)
+                or not values
+                or any(not isinstance(value, str) or not value.strip() for value in values)
+            ):
+                raise ValidationError(
+                    _("Each product alias must be a non-empty list of names.")
+                )
 
     @api.model
     def _validate_location_path(self, path):
@@ -467,6 +802,26 @@ class PracticeRubric(models.Model):
             raise ValidationError(_("A location path must contain slash-separated names."))
 
     @api.model
+    def _validate_name_tolerant_fields(self, verifier):
+        tolerant_fields = verifier.get("name_tolerant_fields")
+        if tolerant_fields is None:
+            return
+        if not isinstance(tolerant_fields, list) or any(
+            not isinstance(field_path, str) for field_path in tolerant_fields
+        ):
+            raise ValidationError(_("name_tolerant_fields must be a list of field paths."))
+        text_equalities = {
+            condition[0]
+            for condition in verifier["domain"]
+            if condition[1] == "=" and isinstance(condition[2], str)
+        }
+        missing = set(tolerant_fields) - text_equalities
+        if missing:
+            raise ValidationError(
+                _("name_tolerant_fields must refer to text '=' conditions: %s")
+                % ", ".join(sorted(missing))
+            )
+
     def _validate_domain(self, domain, model):
         if not isinstance(domain, list):
             raise ValidationError(_("The verifier domain must be a list."))

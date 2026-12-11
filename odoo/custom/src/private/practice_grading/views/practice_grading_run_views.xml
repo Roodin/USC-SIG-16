@@ -70,6 +70,7 @@
                         string="Student Grades"
                         type="object"
                         invisible="state != 'done'"
+                        groups="practice_grading.group_practice_grading_reviewer"
                     />
                     <field name="state" widget="statusbar" statusbar_visible="draft,running,done" />
                     <field name="publication_state" invisible="state != 'done'" />

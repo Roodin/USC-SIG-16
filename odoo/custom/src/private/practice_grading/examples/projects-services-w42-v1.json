@@ -1,0 +1,305 @@
+{
+  "schema_version": "1.1",
+  "name": "Práctica W42: Venta de servicios, proyectos y partes de horas",
+  "version": "1.3",
+  "description": "Rúbrica para las cuatro prácticas de servicios, proyectos, facturación por horas y rentabilidad.",
+  "evaluation_scope": {
+    "company": "assigned_student_company",
+    "records": "student_database",
+    "exclude_demo_data": false
+  },
+  "notes": [
+    "Los verificadores automáticos se limitan a la empresa del estudiante; no identifican por sí solos registros de demostración.",
+    "Las tarifas de las prácticas 1 y 2 las elige el estudiante: valorar su coherencia con el presupuesto y la factura.",
+    "Las fechas del enunciado (27 y 28/10/2026) ya han pasado a fecha 30/10/2026; valorar la fecha planificada registrada, no el retraso actual.",
+    "Odoo 19 con partes de horas guarda los servicios prepago/precio fijo con service_type=timesheet: la configuración se identifica por invoice_policy=order y el seguimiento.",
+    "Los nombres de proyectos, productos y tareas toleran mayúsculas, acentos, signos y pequeñas erratas.",
+    "La rentabilidad de la práctica 4 debe excluir impuestos y sumar coste de horas a 25 €/hora y coste real de materiales imputado al proyecto."
+  ],
+  "pass_score": 60,
+  "total_weight": 100,
+  "criteria": [
+    {
+      "id": "employee_cost_and_user",
+      "name": "Preparación: empleado vinculado y coste interno",
+      "description": "Existe un empleado activo vinculado a un usuario de Odoo con coste interno de 25 €/hora.",
+      "weight": 8,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "hr.employee",
+        "domain": [
+          ["active", "=", true],
+          ["user_id", "!=", false],
+          ["hourly_cost", "=", 25]
+        ]
+      }
+    },
+    {
+      "id": "employee_timesheet_access",
+      "name": "Preparación: puede registrar partes de horas",
+      "description": "Comprobar que el usuario vinculado puede seleccionar proyectos y tareas al registrar horas.",
+      "weight": 2,
+      "mode": "automatic",
+      "verifier": {"type": "employee_timesheet_access"}
+    },
+    {
+      "id": "fixed_project_exists",
+      "name": "Práctica 1: proyecto de revisiones creado",
+      "description": "Existe el proyecto Revisiones seguridad móvil en la empresa del estudiante.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "project.project",
+        "domain": [["name", "=", "Revisiones seguridad móvil"]],
+        "name_tolerant_fields": ["name"]
+      }
+    },
+    {
+      "id": "fixed_service_configuration",
+      "name": "Práctica 1: servicio a precio fijo configurado",
+      "description": "El producto exacto es un servicio prepago/precio fijo y crea tareas en el proyecto existente.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.template",
+        "domain": [
+          ["name", "=", "Revisiones seguridad móvil importe fijo"],
+          ["type", "=", "service"],
+          ["invoice_policy", "=", "order"],
+          ["service_tracking", "=", "task_global_project"],
+          ["project_id.name", "=", "Revisiones seguridad móvil"]
+        ],
+        "name_tolerant_fields": ["name", "project_id.name"]
+      }
+    },
+    {
+      "id": "fixed_service_sale_task",
+      "name": "Práctica 1: pedido confirmado y tarea en el proyecto",
+      "description": "Una línea vendida del servicio está confirmada y enlaza la tarea generada al proyecto indicado.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "sale.order.line",
+        "domain": [
+          ["product_id.name", "=", "Revisiones seguridad móvil importe fijo"],
+          ["order_id.state", "=", "sale"],
+          ["task_id.project_id.name", "=", "Revisiones seguridad móvil"]
+        ],
+        "name_tolerant_fields": ["product_id.name", "task_id.project_id.name"]
+      }
+    },
+    {
+      "id": "fixed_service_execution",
+      "name": "Práctica 1: tarea asignada, planificada, realizada y con horas",
+      "description": "Revisar responsable, fecha planificada anterior al 27/10/2026, horas registradas y cierre de la tarea.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "service_project_practice",
+        "practice": "fixed_price",
+        "check": "execution"
+      }
+    },
+    {
+      "id": "fixed_service_invoice",
+      "name": "Práctica 1: factura por el precio fijo acordado",
+      "description": "La factura refleja el importe unitario elegido en el presupuesto y no varía según las horas registradas.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "service_project_practice",
+        "practice": "fixed_price",
+        "check": "invoice"
+      }
+    },
+    {
+      "id": "hourly_project_exists",
+      "name": "Práctica 2: proyecto de eliminación creado",
+      "description": "Existe el proyecto Eliminación de virus y troyanos en la empresa del estudiante.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "project.project",
+        "domain": [["name", "=", "Eliminación de virus y troyanos"]],
+        "name_tolerant_fields": ["name"]
+      }
+    },
+    {
+      "id": "hourly_service_configuration",
+      "name": "Práctica 2: servicio facturable por partes de horas",
+      "description": "Tareas por horas es servicio basado en partes de horas y crea tareas en el proyecto indicado.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.template",
+        "domain": [
+          ["name", "=", "Tareas por horas"],
+          ["type", "=", "service"],
+          ["invoice_policy", "=", "delivery"],
+          ["service_type", "=", "timesheet"],
+          ["service_tracking", "=", "task_global_project"],
+          ["project_id.name", "=", "Eliminación de virus y troyanos"]
+        ],
+        "name_tolerant_fields": ["name", "project_id.name"]
+      }
+    },
+    {
+      "id": "hourly_service_sale_task",
+      "name": "Práctica 2: pedido confirmado y tarea generada",
+      "description": "Existe una línea confirmada de Tareas por horas con una tarea vinculada al proyecto de la práctica.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "sale.order.line",
+        "domain": [
+          ["product_id.name", "=", "Tareas por horas"],
+          ["order_id.state", "=", "sale"],
+          ["task_id.project_id.name", "=", "Eliminación de virus y troyanos"]
+        ],
+        "name_tolerant_fields": ["product_id.name", "task_id.project_id.name"]
+      }
+    },
+    {
+      "id": "hourly_service_execution",
+      "name": "Práctica 2: descripción, planificación, horas y cierre",
+      "description": "Comprobar descripción concreta, asignación, fecha 28/10/2026, partes facturables y tarea finalizada.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "service_project_practice",
+        "practice": "hourly",
+        "check": "execution",
+        "product_name": "Tareas por horas",
+        "project_name": "Eliminación de virus y troyanos"
+      }
+    },
+    {
+      "id": "hourly_service_invoice",
+      "name": "Práctica 2: factura calculada sobre horas facturables",
+      "description": "Sin impuestos, la base facturada coincide con las horas facturables registradas multiplicadas por la tarifa por hora del producto.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "service_project_practice",
+        "practice": "hourly",
+        "check": "invoice",
+        "product_name": "Tareas por horas",
+        "project_name": "Eliminación de virus y troyanos"
+      }
+    },
+    {
+      "id": "audit_service_configuration",
+      "name": "Práctica 3: auditoría a precio cerrado",
+      "description": "Auditoría inicial es un servicio prepago de 50 € que crea proyecto y tarea para el pedido.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.template",
+        "domain": [
+          ["name", "=", "Auditoría inicial"],
+          ["type", "=", "service"],
+          ["list_price", "=", 50],
+          ["invoice_policy", "=", "order"],
+          ["service_tracking", "=", "task_in_project"]
+        ],
+        "name_tolerant_fields": ["name"]
+      }
+    },
+    {
+      "id": "training_service_configuration",
+      "name": "Práctica 3: sesión práctica facturable por horas",
+      "description": "La sesión práctica es un servicio de horas registradas con tarifa de 30 €/hora y proyecto/tarea por pedido.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "record_exists",
+        "model": "product.template",
+        "domain": [
+          ["name", "=", "Sesión práctica para uso seguro del móvil"],
+          ["type", "=", "service"],
+          ["list_price", "=", 30],
+          ["invoice_policy", "=", "delivery"],
+          ["service_type", "=", "timesheet"],
+          ["service_tracking", "=", "task_in_project"]
+        ],
+        "name_tolerant_fields": ["name"]
+      }
+    },
+    {
+      "id": "custom_project_tasks",
+      "name": "Práctica 3: un proyecto nuevo con las dos tareas",
+      "description": "El pedido confirmado genera un proyecto nuevo y ambas actividades tienen tareas vinculadas al mismo proyecto.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "service_project_practice",
+        "practice": "mixed_services",
+        "check": "tasks"
+      }
+    },
+    {
+      "id": "custom_service_invoicing",
+      "name": "Práctica 3: facturación mixta correcta",
+      "description": "La auditoría se factura por 50 € y la sesión a 30 € por hora efectiva; con 3 horas, el total antes de impuestos es 140 €.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "service_project_practice",
+        "practice": "mixed_services",
+        "check": "invoicing"
+      }
+    },
+    {
+      "id": "repair_fixed_invoice",
+      "name": "Práctica 4: reparación anticipada por 300 € en una línea",
+      "description": "El presupuesto y la factura de cliente contienen un único concepto de reparación por 300 €, emitido antes del trabajo.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "repair_project_profitability",
+        "check": "invoice"
+      }
+    },
+    {
+      "id": "repair_internal_tasks",
+      "name": "Práctica 4: tareas internas y horas registradas",
+      "description": "Existen Buscar materiales y Cambiar pantalla, con responsables, planificación, partes de horas y estado finalizado.",
+      "weight": 9,
+      "mode": "automatic",
+      "verifier": {
+        "type": "repair_project_profitability",
+        "check": "tasks"
+      }
+    },
+    {
+      "id": "repair_material_purchase",
+      "name": "Práctica 4: compra de pantalla y coste real identificado",
+      "description": "Se tramita la compra de una nueva pantalla y se distingue el coste real del material del tiempo empleado en buscarla.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "repair_project_profitability",
+        "check": "purchase"
+      }
+    },
+    {
+      "id": "repair_analytic_costs",
+      "name": "Práctica 4: costes imputados al proyecto y rentabilidad",
+      "description": "Las horas se valoran a 25 €/hora, el coste de compra se imputa analíticamente al proyecto y se calcula el margen antes de impuestos sobre 300 €.",
+      "weight": 5,
+      "mode": "automatic",
+      "verifier": {
+        "type": "repair_project_profitability",
+        "check": "profitability"
+      }
+    }
+  ]
+}

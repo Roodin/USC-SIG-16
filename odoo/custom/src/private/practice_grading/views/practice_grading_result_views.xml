@@ -86,11 +86,27 @@
         </field>
     </record>
 
+    <record id="view_practice_grading_summary_search" model="ir.ui.view">
+        <field name="name">practice.grading.summary.search</field>
+        <field name="model">practice.grading.summary</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="company_id" string="Student" />
+                <field name="student_identifier" />
+                <filter
+                    name="approved"
+                    string="Approved"
+                    domain="[('final_score', '&gt;=', 4)]"
+                />
+            </search>
+        </field>
+    </record>
+
     <record id="view_practice_grading_summary_list" model="ir.ui.view">
         <field name="name">practice.grading.summary.list</field>
         <field name="model">practice.grading.summary</field>
         <field name="arch" type="xml">
-            <list>
+            <list create="0" edit="0" delete="0">
                 <field name="run_id" />
                 <field name="company_id" />
                 <field name="student_identifier" />

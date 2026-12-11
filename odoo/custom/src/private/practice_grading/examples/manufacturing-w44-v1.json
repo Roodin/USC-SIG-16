@@ -1,0 +1,411 @@
+{
+  "schema_version": "1.1",
+  "name": "Práctica W44: Fabricación, trazabilidad y órdenes de trabajo",
+  "version": "1.1",
+  "description": "Rúbrica automática de PR4 · W44: fabricación sencilla de la vela (práctica 1) y teléfono modular con números de serie, reabastecimiento automático, venta en dos envíos, factura única y órdenes de trabajo (práctica 2).",
+  "evaluation_scope": {
+    "company": "assigned_student_company",
+    "records": "student_database",
+    "exclude_demo_data": false
+  },
+  "notes": [
+    "100 % automático: no incluye criterios manuales.",
+    "Los nombres de productos toleran mayúsculas, acentos, pequeñas erratas y sufijos cortos (p. ej. «Tornillos tm», «Cera natural (g)»).",
+    "Las cantidades de la BOM se comparan convirtiendo unidades equivalentes (g, kg, Gramos; ml, L, Mililitros); no se convierten unidades de distinta magnitud.",
+    "Las compras de la práctica 2 deben proceder de una regla de reabastecimiento o del informe de reposición; las de la práctica 1 pueden ser de cualquier origen.",
+    "La orden de 5 teléfonos con órdenes de trabajo debe crearse manualmente, sin regla de reabastecimiento."
+  ],
+  "pass_score": 60,
+  "total_weight": 100,
+  "criteria": [
+    {
+      "id": "p1_product_setup",
+      "name": "Práctica 1: vela y componentes creados",
+      "description": "La Vela Aromática de Lavanda es almacenable y fabricable (ruta Fabricar en el producto, su categoría o su regla de reabastecimiento); existen los cinco componentes como bienes (almacenables o consumibles).",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "product_setup",
+        "product": "Vela Aromática de Lavanda",
+        "components": [
+          {
+            "name": "Cera natural"
+          },
+          {
+            "name": "Mecha"
+          },
+          {
+            "name": "Esencia de lavanda"
+          },
+          {
+            "name": "Tarro de vidrio"
+          },
+          {
+            "name": "Tapa metálica"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p1_replenishment",
+      "name": "Práctica 1: proveedores y reglas de reabastecimiento",
+      "description": "Cada componente de la vela tiene al menos un proveedor y una regla de reabastecimiento.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "replenishment",
+        "components": [
+          {
+            "name": "Cera natural"
+          },
+          {
+            "name": "Mecha"
+          },
+          {
+            "name": "Esencia de lavanda"
+          },
+          {
+            "name": "Tarro de vidrio"
+          },
+          {
+            "name": "Tapa metálica"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p1_bom",
+      "name": "Práctica 1: lista de materiales de la vela",
+      "description": "La BOM de la vela consume por unidad 200 g de cera, 1 mecha, 10 ml de esencia, 1 tarro y 1 tapa (se admiten unidades equivalentes: kg, Gramos, L…).",
+      "weight": 10,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "bom",
+        "product": "Vela Aromática de Lavanda",
+        "components": [
+          {
+            "name": "Cera natural",
+            "qty": 200,
+            "uom": "uom.product_uom_gram"
+          },
+          {
+            "name": "Mecha",
+            "qty": 1
+          },
+          {
+            "name": "Esencia de lavanda",
+            "qty": 10,
+            "uom": "uom.product_uom_milliliter"
+          },
+          {
+            "name": "Tarro de vidrio",
+            "qty": 1
+          },
+          {
+            "name": "Tapa metálica",
+            "qty": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "p1_purchases",
+      "name": "Práctica 1: compras de componentes recibidas",
+      "description": "Cada componente de la vela tiene una compra confirmada y recibida.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "purchases",
+        "components": [
+          {
+            "name": "Cera natural"
+          },
+          {
+            "name": "Mecha"
+          },
+          {
+            "name": "Esencia de lavanda"
+          },
+          {
+            "name": "Tarro de vidrio"
+          },
+          {
+            "name": "Tapa metálica"
+          }
+        ],
+        "purchase_origin": "any"
+      }
+    },
+    {
+      "id": "p1_production",
+      "name": "Práctica 1: orden de fabricación terminada",
+      "description": "Existe una orden de fabricación de la vela marcada como fabricada que consume los componentes según la BOM.",
+      "weight": 12,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "production",
+        "product": "Vela Aromática de Lavanda",
+        "source": "any",
+        "consume_bom": true
+      }
+    },
+    {
+      "id": "p2_product_setup",
+      "name": "Práctica 2: productos y números de serie",
+      "description": "Teléfono modular almacenable, fabricable (ruta Fabricar en el producto, su categoría o su regla de reabastecimiento) y con número de serie; Carcasa tm, Pantalla tm y Placa interna tm con número de serie y Tornillos sin seguimiento.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "product_setup",
+        "product": "Teléfono modular",
+        "tracking": "serial",
+        "components": [
+          {
+            "name": "Carcasa tm",
+            "tracking": "serial"
+          },
+          {
+            "name": "Pantalla tm",
+            "tracking": "serial"
+          },
+          {
+            "name": "Placa interna tm",
+            "tracking": "serial"
+          },
+          {
+            "name": "Tornillos",
+            "tracking": "none"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2_bom",
+      "name": "Práctica 2: lista de materiales del teléfono",
+      "description": "La BOM del teléfono consume por unidad 1 carcasa, 1 pantalla, 1 placa interna y 10 tornillos.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "bom",
+        "product": "Teléfono modular",
+        "components": [
+          {
+            "name": "Carcasa tm",
+            "qty": 1
+          },
+          {
+            "name": "Pantalla tm",
+            "qty": 1
+          },
+          {
+            "name": "Placa interna tm",
+            "qty": 1
+          },
+          {
+            "name": "Tornillos",
+            "qty": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2_suppliers",
+      "name": "Práctica 2: proveedor chino",
+      "description": "Los cuatro componentes tienen como proveedor un proveedor chino (país China o nombre que lo identifica).",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "suppliers",
+        "components": [
+          {
+            "name": "Carcasa tm"
+          },
+          {
+            "name": "Pantalla tm"
+          },
+          {
+            "name": "Placa interna tm"
+          },
+          {
+            "name": "Tornillos"
+          }
+        ],
+        "vendor_country": "CN",
+        "vendor_name_hint": "chin"
+      }
+    },
+    {
+      "id": "p2_orderpoints",
+      "name": "Práctica 2: reglas de stock mínimo y máximo",
+      "description": "Reglas 25/100 para carcasa, pantalla y placa; 500/5.000 para tornillos y 10/10 para el teléfono.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "orderpoints",
+        "components": [
+          {
+            "name": "Carcasa tm",
+            "min": 25,
+            "max": 100
+          },
+          {
+            "name": "Pantalla tm",
+            "min": 25,
+            "max": 100
+          },
+          {
+            "name": "Placa interna tm",
+            "min": 25,
+            "max": 100
+          },
+          {
+            "name": "Tornillos",
+            "min": 500,
+            "max": 5000
+          },
+          {
+            "name": "Teléfono modular",
+            "min": 10,
+            "max": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2_auto_purchases",
+      "name": "Práctica 2: compras generadas por Odoo",
+      "description": "Los cuatro componentes se han comprado y recibido mediante pedidos propuestos por Odoo (regla de reabastecimiento o informe de reposición), no creados a mano.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "purchases",
+        "components": [
+          {
+            "name": "Carcasa tm"
+          },
+          {
+            "name": "Pantalla tm"
+          },
+          {
+            "name": "Placa interna tm"
+          },
+          {
+            "name": "Tornillos"
+          }
+        ],
+        "purchase_origin": "replenishment"
+      }
+    },
+    {
+      "id": "p2_auto_production",
+      "name": "Práctica 2: fabricación propuesta por Odoo",
+      "description": "Existe una orden de fabricación del teléfono generada por la regla de reabastecimiento, terminada y que consume los componentes según la BOM.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "production",
+        "product": "Teléfono modular",
+        "source": "orderpoint",
+        "consume_bom": true
+      }
+    },
+    {
+      "id": "p2_traceability",
+      "name": "Práctica 2: trazabilidad por números de serie",
+      "description": "Todas las fabricaciones terminadas del teléfono asignan un número de serie a cada unidad y consumen realmente carcasa, pantalla y placa, cada una con su número de serie.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "traceability",
+        "product": "Teléfono modular",
+        "components": [
+          {
+            "name": "Carcasa tm",
+            "tracking": "serial"
+          },
+          {
+            "name": "Pantalla tm",
+            "tracking": "serial"
+          },
+          {
+            "name": "Placa interna tm",
+            "tracking": "serial"
+          }
+        ]
+      }
+    },
+    {
+      "id": "p2_delivery_split",
+      "name": "Práctica 2: pedido de 15 servido en dos envíos",
+      "description": "Un pedido confirmado de 15 teléfonos se entrega en al menos dos albaranes realizados: el primero parcial con el stock disponible y el resto como entrega pendiente.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "delivery_split",
+        "product": "Teléfono modular",
+        "quantity": 15
+      }
+    },
+    {
+      "id": "p2_single_invoice",
+      "name": "Práctica 2: una única factura de 15 unidades",
+      "description": "El pedido de 15 teléfonos tiene una sola factura publicada por las 15 unidades, emitida después de completar la entrega.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "single_invoice",
+        "product": "Teléfono modular",
+        "quantity": 15
+      }
+    },
+    {
+      "id": "p2_workcenters",
+      "name": "Práctica 2: centros de producción y operaciones",
+      "description": "La BOM del teléfono tiene las operaciones Ensamblado y Control de calidad en dos centros de producción distintos.",
+      "weight": 4,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "workcenter_operations",
+        "product": "Teléfono modular",
+        "operations": [
+          "Ensamblado",
+          "Control de calidad"
+        ]
+      }
+    },
+    {
+      "id": "p2_workorder_production",
+      "name": "Práctica 2: fabricación de 5 teléfonos por órdenes de trabajo",
+      "description": "Existe una orden de fabricación manual de 5 teléfonos, terminada, con las órdenes de trabajo de Ensamblado y Control de calidad realizadas.",
+      "weight": 6,
+      "mode": "automatic",
+      "verifier": {
+        "type": "manufacturing_practice",
+        "check": "production",
+        "product": "Teléfono modular",
+        "source": "manual",
+        "quantity": 5,
+        "consume_bom": true,
+        "workorders": [
+          "Ensamblado",
+          "Control de calidad"
+        ]
+      }
+    }
+  ]
+}
