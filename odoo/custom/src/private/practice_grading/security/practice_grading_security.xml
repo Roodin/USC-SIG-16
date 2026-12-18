@@ -38,9 +38,9 @@
     </record>
 
     <record id="rule_practice_grading_result_student" model="ir.rule">
-        <field name="name">Students: results for their published evaluations</field>
+        <field name="name">Students: automatic results for their published evaluations</field>
         <field name="model_id" ref="model_practice_grading_result" />
         <field name="groups" eval="[(4, ref('group_practice_grading_student'))]" />
-        <field name="domain_force">[('run_id.publication_state', '=', 'published'), ('company_id', 'in', user.company_ids.ids)]</field>
+        <field name="domain_force">[('run_id.publication_state', '=', 'published'), ('company_id', 'in', user.company_ids.ids), ('criterion_mode', '=', 'automatic')]</field>
     </record>
 </odoo>

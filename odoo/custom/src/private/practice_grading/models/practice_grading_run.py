@@ -47,6 +47,11 @@ class PracticeGradingRun(models.Model):
     summary_ids = fields.One2many("practice.grading.summary", "run_id", readonly=True)
     total_score = fields.Float(compute="_compute_scores", store=True)
     total_weight = fields.Float(compute="_compute_scores", store=True)
+    my_final_score = fields.Float(
+        string="My Score / 10",
+        compute="_compute_my_final_score",
+        compute_sudo=True,
+    )
 
     @api.depends("rubric_id.name", "rubric_id.version", "create_date")
     def _compute_name(self):
@@ -61,6 +66,19 @@ class PracticeGradingRun(models.Model):
         for run in self:
             run.total_score = sum(run.result_ids.mapped("awarded_points"))
             run.total_weight = sum(run.result_ids.mapped("weight"))
+
+    @api.depends_context("uid", "company")
+    @api.depends("summary_ids.final_score", "summary_ids.company_id")
+    def _compute_my_final_score(self):
+        user_companies = self.env.user.company_ids
+        for run in self:
+            summaries = run.summary_ids.filtered(
+                lambda summary: summary.company_id in user_companies
+            )
+            current = summaries.filtered(
+                lambda summary: summary.company_id == self.env.company
+            )
+            run.my_final_score = (current or summaries[:1]).final_score
 
     @api.constrains("company_ids")
     def _check_student_companies(self):
@@ -141,6 +159,7 @@ class PracticeGradingRun(models.Model):
         action["domain"] = [
             ("run_id", "=", self.id),
             ("company_id", "in", company_ids),
+            ("criterion_mode", "=", "automatic"),
         ]
         return action
 
@@ -447,6 +466,9 @@ class PracticeGradingResult(models.Model):
     criterion_name = fields.Char(related="criterion_id.name", store=True, readonly=True)
     criterion_description = fields.Text(
         related="criterion_id.description", store=True, readonly=True
+    )
+    criterion_mode = fields.Selection(
+        related="criterion_id.mode", store=True, readonly=True
     )
     status = fields.Selection(
         [

@@ -1,0 +1,1725 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* practice_grading
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-18 15:41+0000\n"
+"PO-Revision-Date: 2026-12-18 15:41+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "%(field)s must be a non-empty list of names."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "%(rubric)s (%(version)s)"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "%s must be a list of names."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "%s must be a non-empty list."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.constraint,message:practice_grading.constraint_practice_grading_result_run_company_criterion_unique
+msgid "A company can only have one result per criterion in a grading run."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.constraint,message:practice_grading.constraint_practice_grading_summary_run_company_unique
+msgid "A grading run can only have one summary per company."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "A location path must contain slash-separated names."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "A locked grading run cannot be unlocked."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.constraint,message:practice_grading.constraint_practice_rubric_criterion_external_id_unique
+msgid "A rubric criterion identifier must be unique."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "A rubric requires at least one criterion."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__accounting_practice
+msgid "Accounting Practice"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_needaction
+msgid "Action Needed"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_form
+msgid "Approve"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric__state__approved
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_summary_search
+msgid "Approved"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_form
+msgid "Archive"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric__state__archived
+msgid "Archived"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "At least one lot receipt must be specified."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__mode__automatic
+msgid "Automatic"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__automatic_points
+msgid "Automatic Points"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Automatic criteria require a verifier object."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Automatic criteria require a verifier type."
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_result_list
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Automatic points"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Automatic verifier models must be company-scoped."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__awarded_points
+msgid "Awarded Points"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "BOM components require qty."
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_import_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_export_wizard_form
+msgid "Close"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__company_id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__company_id
+msgid "Company"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Completed grading runs cannot be modified."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__create_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__create_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__create_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__create_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__create_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__create_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__create_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__create_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__create_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__create_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__create_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__create_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__criterion_ids
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_form
+msgid "Criteria"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Criteria can only be added to draft rubrics."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Criteria can only be modified on draft rubrics."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Criteria can only be removed from draft rubrics."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__criterion_id
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_student_result_list
+msgid "Criterion"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Criterion identifiers must be unique."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__criterion_description
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__description
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__description
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_form
+msgid "Description"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__display_name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__display_name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__display_name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__display_name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__display_name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__display_name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__display_name
+#: model:ir.model.fields,field_description:practice_grading.field_res_company__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_run__state__done
+msgid "Done"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_run__state__draft
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric__state__draft
+msgid "Draft"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each %s item needs an account and one positive amount."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each component needs a name and known keys only."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each criterion must be a JSON object."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each criterion requires a name."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each criterion requires an identifier."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each criterion weight must be greater than zero."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each lot receipt requires a unique name and positive quantity."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each payment mode needs name, method and/or payment_type."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each product alias must be a non-empty list of names."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each term line needs percent and days."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Each verifier domain condition must contain three values."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__earned_points
+msgid "Earned Points"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__employee_timesheet_access
+msgid "Employee Timesheet Access"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_result__status__error
+msgid "Error"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.actions.act_window,name:practice_grading.action_practice_grading_student_result
+msgid "Evaluation Criteria"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_form
+msgid "Evaluation Details"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__evaluation_scope
+msgid "Evaluation Scope"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Evaluation executed on %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Evaluation locked."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Evaluation published."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Evaluation unpublished."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__evidence
+msgid "Evidence"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Export CSV"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__export_file
+msgid "Export File"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__export_filename
+msgid "Export Filename"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_export_wizard_form
+msgid "Export Grading Results"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__external_id
+msgid "External"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "FEFO removal dates must be required to be in the future."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_result__status__failed
+msgid "Failed"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__fefo_receipts_and_dates
+msgid "Fefo Receipts And Dates"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__field_equals
+msgid "Field Equals"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__final_score
+msgid "Final Score"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_summary_list
+msgid "Final Score / 10"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_result_list
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Final score"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__finished_at
+msgid "Finished At"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_result_search
+msgid "Grading Run"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.actions.act_window,name:practice_grading.action_practice_grading_run
+#: model:ir.ui.menu,name:practice_grading.menu_practice_grading_run
+msgid "Grading Runs"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__has_evidence_link
+msgid "Has Evidence Link"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__hierarchical_locations
+msgid "Hierarchical Locations"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Hourly service practices require product_name and project_name."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__id
+#: model:ir.model.fields,field_description:practice_grading.field_res_company__id
+msgid "ID"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,help:practice_grading.field_practice_grading_run__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,help:practice_grading.field_practice_grading_run__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_import_wizard_form
+msgid "Import Draft"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.actions.act_window,name:practice_grading.action_practice_rubric_import
+#: model:ir.ui.menu,name:practice_grading.menu_practice_rubric_import
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_import_wizard_form
+msgid "Import Rubric"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__write_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__write_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__write_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__write_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__write_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__write_uid
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__write_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__write_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__write_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__write_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__write_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__write_date
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__linked_purchase_receipt
+msgid "Linked Purchase Receipt"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__linked_return
+msgid "Linked Return"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Linked purchase receipts must be done."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Linked returns must be done."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Location tree leaves must be true."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Location tree nodes must have valid names."
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Lock Evaluation"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__locked
+msgid "Locked"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Locked grading runs cannot be executed."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__lot_delivery_split
+msgid "Lot Delivery Split"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Lot deliveries must be done and linked to a sale."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Lot quantities must be positive and sum to qty_total."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__mode__manual
+msgid "Manual"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__manual_points
+msgid "Manual Points"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_result__status__manual_review
+msgid "Manual Review"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Manual criteria cannot define a verifier."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Manual points can only be assigned to manual criteria."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Manual points must be between zero and the weight."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__manufacturing_practice
+msgid "Manufacturing Practice"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Manufacturing verifiers require the mrp module."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Missing accounting fields: %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Missing manufacturing fields: %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Missing verifier fields: %s"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__criterion_mode
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__mode
+msgid "Mode"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.actions.act_window,name:practice_grading.action_practice_grading_student_run
+#: model:ir.ui.menu,name:practice_grading.menu_practice_grading_student_run
+msgid "My Evaluations"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__my_final_score
+msgid "My Score / 10"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__criterion_name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__name
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__name
+msgid "Name"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__notes
+msgid "Notes"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,help:practice_grading.field_practice_grading_run__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,help:practice_grading.field_practice_grading_run__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only approved rubrics can be executed."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only completed evaluations can be published."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only completed grading runs can be exported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only completed grading runs can be locked."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only draft or completed grading runs can be executed."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Only draft rubrics can be modified."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only grading managers can publish evaluations."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only grading managers can unpublish evaluations."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only grading reviewers can view student grades."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Only internal warehouse stock locations are supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only manual points and the review note can be modified."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only manual-review results accept manual points."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Only rubric schema versions 1.0 and 1.1 are supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Only student companies can be evaluated."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Orderpoint components require min and max."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__pass_score
+msgid "Pass Score"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_result__status__passed
+msgid "Passed"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__possible_points
+msgid "Possible Points"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.module.category,name:practice_grading.module_category_practice_grading
+#: model:ir.ui.menu,name:practice_grading.menu_practice_grading_root
+#: model:res.groups.privilege,name:practice_grading.privilege_practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_company_form_inherit_practice_grading
+msgid "Practice Grading"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_practice_grading_export_wizard
+msgid "Practice Grading Export"
+msgstr ""
+
+#. module: practice_grading
+#: model:res.groups,name:practice_grading.group_practice_grading_manager
+msgid "Practice Grading Manager"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_practice_grading_result
+msgid "Practice Grading Result"
+msgstr ""
+
+#. module: practice_grading
+#: model:res.groups,name:practice_grading.group_practice_grading_reviewer
+msgid "Practice Grading Reviewer"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_practice_rubric
+msgid "Practice Grading Rubric"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_practice_rubric_criterion
+msgid "Practice Grading Rubric Criterion"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_practice_grading_run
+msgid "Practice Grading Run"
+msgstr ""
+
+#. module: practice_grading
+#: model:res.groups,name:practice_grading.group_practice_grading_student
+msgid "Practice Grading Student"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_practice_grading_summary
+msgid "Practice Grading Student Summary"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model,name:practice_grading.model_practice_rubric_import_wizard
+msgid "Practice Rubric Import"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__preview
+msgid "Preview"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__product_removal_configuration
+msgid "Product Removal Configuration"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__publication_state
+msgid "Publication State"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Publish"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_run__publication_state__published
+msgid "Published"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__putaway_rule
+msgid "Putaway Rule"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__record_count
+msgid "Record Count"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__record_exists
+msgid "Record Exists"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__repair_project_profitability
+msgid "Repair Project Profitability"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__result_ids
+msgid "Result"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.actions.act_window,name:practice_grading.action_practice_grading_result
+#: model:ir.ui.menu,name:practice_grading.menu_practice_grading_result
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Results"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__return_same_serial
+msgid "Return Same Serial"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Returned serials must match a delivery and return internally."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__review_note
+msgid "Review Note"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__rubric_id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__rubric_id
+msgid "Rubric"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__rubric_file
+msgid "Rubric File"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_import_wizard__rubric_filename
+msgid "Rubric Filename"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__rubric_snapshot
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Rubric Snapshot"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Rubric schema 1.1 requires total_weight."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid ""
+"Rubric: %(name)s\n"
+"Criteria: %(count)s\n"
+"Total weight: %(weight)s"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.actions.act_window,name:practice_grading.action_practice_rubric
+#: model:ir.ui.menu,name:practice_grading.menu_practice_rubric
+msgid "Rubrics"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_export_wizard__run_id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__run_id
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__run_id
+msgid "Run"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Run Evaluation"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_run__state__running
+msgid "Running"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__sales_pricelist_practice
+msgid "Sales Pricelist Practice"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Schema 1.1 evaluation_scope must be an object."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Schema 1.1 notes must be a list of strings."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__schema_version
+msgid "Schema Version"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Select at least one student company."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__sequence
+msgid "Sequence"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__sequenced_lot_receipts
+msgid "Sequenced Lot Receipts"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__serial_delivery
+msgid "Serial Delivery"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__serial_receipt
+msgid "Serial Receipt"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Serial delivery flags must be booleans."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Serial receipts must be done and require unique serials."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__service_project_practice
+msgid "Service Project Practice"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__source_checksum
+msgid "Source Checksum"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__source_file
+msgid "Source File"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__source_filename
+msgid "Source Filename"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Specify exactly one of product_name or product_code."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Specify exactly one product_name or product_code."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__started_at
+msgid "Started At"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__state
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__state
+msgid "State"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__status
+msgid "Status"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__stock_move_destination
+msgid "Stock Move Destination"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_result_search
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_summary_search
+msgid "Student"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__company_ids
+msgid "Student Companies"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_res_company__is_student_company
+msgid "Student Company"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.actions.act_window,name:practice_grading.action_practice_grading_summary
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Student Grades"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__student_identifier
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_summary__student_identifier
+#: model:ir.model.fields,field_description:practice_grading.field_res_company__student_identifier
+msgid "Student Identifier"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__summary_ids
+msgid "Summary"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__supplier_offer
+msgid "Supplier Offer"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Supplier checks require vendor_country or vendor_name_hint."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The %(field)s field must be a positive number."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The %(field)s field must be a string."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The FEFO date and arrival order are not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The accounting check %(check)s requires the model %(model)s."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_verifiers.py:0
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The accounting check is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The criterion mode must be automatic or manual."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The criterion weight must be greater than zero."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The domain operator is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The domain value must be a JSON value."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid ""
+"The evaluation scope must use the assigned student company and database."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "The evidence records no longer exist."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The field '%(field)s' is not available on model '%(model)s'."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The file must be valid UTF-8 JSON: %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The linked workflow is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_verifiers.py:0
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The manufacturing check is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The minimum record count must be a positive integer."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The pass score cannot be negative."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The pass score cannot exceed the total criterion weight."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The pass score must be a number."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The pass score must be between zero and the total criterion weight."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The purchase origin is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The repair profitability check is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The rubric file must contain a JSON object."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The rubric must include at least one criterion."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The rubric name is required."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The rubric version must be a non-empty string."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_verifiers.py:0
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The sales/pricelist check is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The schema 1.1 evaluation_scope fields are invalid."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_verifiers.py:0
+msgid "The service/project practice is not implemented."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The service/project practice is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The stock move state or picking type is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The total weight must match the sum of criterion weights."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The tracking or removal strategy is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The verifier domain must be a list."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "The verifier model has no company-scoped field."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The verifier model is not available."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "The verifier type is not implemented."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "The verifier type is not supported."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "This evaluation is not published."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "This result does not have navigable evidence."
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__total_score
+msgid "Total Score"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__total_weight
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__total_weight
+msgid "Total Weight"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_result_list
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Total weight"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "Unpublish"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_grading_run__publication_state__unpublished
+msgid "Unpublished"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Unsupported criterion fields: %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Unsupported rubric fields: %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Unsupported tracking value."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Unsupported verifier fields: %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Use either expected_tree or the legacy hierarchy fields, not both."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "Use the available actions to change a rubric state."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_grading_run.py:0
+msgid "Use the publish or unpublish action to change publication."
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_rubric_import_wizard_form
+msgid "Validate"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__verifier_config
+msgid "Verifier Config"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__verifier_type
+msgid "Verifier Type"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric__version
+msgid "Version"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_summary_list
+msgid "View Criteria"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_student_run_form
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_student_run_list
+msgid "View Evaluation Criteria"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_result_form
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_result_list
+msgid "View Evidence"
+msgstr ""
+
+#. module: practice_grading
+#: model_terms:ir.ui.view,arch_db:practice_grading.view_practice_grading_run_form
+msgid "View Results"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_run__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,help:practice_grading.field_practice_grading_run__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields,field_description:practice_grading.field_practice_grading_result__weight
+#: model:ir.model.fields,field_description:practice_grading.field_practice_rubric_criterion__weight
+msgid "Weight"
+msgstr ""
+
+#. module: practice_grading
+#: model:ir.model.fields.selection,name:practice_grading.selection__practice_rubric_criterion__verifier_type__workflow_linked
+msgid "Workflow Linked"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "components must be a non-empty list."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "exclude_demo_data must be a boolean."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "expected_tree and minimum_leaf_matches must be provided together."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "expected_tree must be a non-empty object."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "expiration_enabled must be a boolean."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "iban must be a non-empty string."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "minimum must be a positive integer."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid ""
+"minimum_leaf_matches must be between 1 and the number of expected leaves."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "modes must be a non-empty list."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "name_tolerant_fields must be a list of field paths."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "name_tolerant_fields must refer to text '=' conditions: %s"
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid ""
+"product_aliases keys must match the configured canonical product names."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "product_aliases must be a non-empty object."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid ""
+"product_aliases requires product_name and cannot be used with product_code."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "purchase_origin must be any or replenishment."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "require_file must be a boolean."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "required_purchase_state contains an unsupported state."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "since must be a date (YYYY-MM-DD)."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "source must be any, orderpoint or manual."
+msgstr ""
+
+#. module: practice_grading
+#. odoo-python
+#: code:addons/practice_grading/models/practice_rubric.py:0
+msgid "term_lines must be a non-empty list."
+msgstr ""

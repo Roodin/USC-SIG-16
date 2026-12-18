@@ -401,22 +401,18 @@ class TestPracticeGrading(TransactionCase):
 
         manager_run.action_publish()
         self.assertEqual(student_runs.search_count([]), 1)
-        self.assertEqual(student_results.search_count([]), 2)
+        self.assertEqual(student_results.search_count([]), 1)
         visible_results = student_results.search([])
-        self.assertEqual(
-            set(visible_results.mapped("criterion_name")),
-            {"Partner created", "Explanation"},
+        self.assertEqual(visible_results.mapped("criterion_name"), ["Partner created"])
+        student_run = student_runs.browse(run.id)
+        summary = run.summary_ids.filtered(
+            lambda summary: summary.company_id == self.student_company
         )
-        self.assertEqual(
-            len(
-                visible_results.read(
-                    ["criterion_name", "criterion_description", "evidence"]
-                )
-            ),
-            2,
-        )
-        result_action = student_runs.browse(run.id).action_view_my_results()
+        self.assertEqual(student_run.my_final_score, summary.final_score)
+        result_action = student_run.action_view_my_results()
         self.assertIn(("company_id", "in", self.student_company.ids), result_action["domain"])
+        self.assertIn(("criterion_mode", "=", "automatic"), result_action["domain"])
+        self.assertEqual(result_action["view_mode"], "list")
 
         manager_run.action_unpublish()
         self.assertEqual(student_runs.search_count([]), 0)

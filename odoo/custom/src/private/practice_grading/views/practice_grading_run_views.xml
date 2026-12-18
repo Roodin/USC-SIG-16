@@ -127,6 +127,7 @@
             <list create="0" delete="0">
                 <field name="name" />
                 <field name="finished_at" />
+                <field name="my_final_score" />
                 <button
                     name="action_view_my_results"
                     type="object"
@@ -146,6 +147,7 @@
                     <group>
                         <field name="name" />
                         <field name="finished_at" />
+                        <field name="my_final_score" />
                     </group>
                     <button
                         name="action_view_my_results"
